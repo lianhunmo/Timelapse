@@ -188,16 +188,7 @@ ref class Macro {
 				}
 			break;
 			case MacroType::LOOTMACRO:
-				if (MacrosEnabled::bMacroLoot && HelperFuncs::ValidToLoot()) {
-					if (String::IsNullOrWhiteSpace(Timelapse::MainForm::TheInstance->tbLootItem->Text)) break;
-					const int itemCntLootLimit = Convert::ToUInt32(Timelapse::MainForm::TheInstance->tbLootItem->Text);
-					const int itemCntCurrent = ReadPointer(DropPoolBase, OFS_ItemCount);
-
-					if (itemCntCurrent > itemCntLootLimit) {
-						if (DBG_Macro) Log::WriteLineToConsole("Pushing macro to queue: " + MacroTypeToStr(keyMacro->macroType));
-						PriorityQueue::macroQueue->push(keyMacro);
-					}
-				}
+				
 			break;
 			case MacroType::ATTACKMACRO:
 				if (MacrosEnabled::bMacroAttack && HelperFuncs::ValidToAttack()) {

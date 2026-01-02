@@ -101,8 +101,7 @@ static SpawnControlData* __stdcall getSpawnControlStruct() {
 inline void __stdcall itemLog() {
 	if (itemLogged < 50000) return; //Ignore mesos
 		String^ itemName = findItemNameFromID(itemLogged);
-	if (itemLogged > 0 && !Timelapse::MainForm::TheInstance->lbItemSearchLog->Items->Contains(itemName + " (" + itemLogged.ToString() + ")"))
-		Timelapse::MainForm::TheInstance->lbItemSearchLog->Items->Add(itemName + " (" + itemLogged.ToString() + ")");
+
 }
 
 inline bool __stdcall shouldItemBeFiltered() {

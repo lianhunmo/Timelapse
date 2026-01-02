@@ -45,10 +45,5 @@ String^ Log::GetLogPath() {
 	String^ timeNow = DateTime::Now.ToString("HH:mm::ss.fff");
 	String^ strToWrite = (timeNow + ": " + strOut);
 
-	// add this line at the top of the log
-	MainForm::TheInstance->lbConsoleLog->Items->Insert(0, strToWrite);
-	// keep only a few lines in the log
-	while (MainForm::TheInstance->lbConsoleLog->Items->Count > LOG_MAX_LINES) {
-		MainForm::TheInstance->lbConsoleLog->Items->RemoveAt(MainForm::TheInstance->lbConsoleLog->Items->Count - 1);
-	}
+	
 }

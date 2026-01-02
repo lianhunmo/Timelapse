@@ -380,14 +380,7 @@ void MainForm::GUITimer_Tick(Object^  sender, EventArgs^  e) {
 #pragma region Main Tab
 #pragma region Log
 void MainForm::lbConsoleLog_KeyDown(System::Object^  sender, System::Windows::Forms::KeyEventArgs^  e) {
-	if (e->Control && e->KeyCode == Keys::C) {
-		System::Text::StringBuilder^ copyBuf = gcnew System::Text::StringBuilder();
-		for each(auto item in lbConsoleLog->SelectedItems)
-			copyBuf->AppendLine(item->ToString());
-
-		if (copyBuf->Length > 0)
-			Clipboard::SetText(copyBuf->ToString());
-	}
+	
 }
 #pragma endregion
 
@@ -449,14 +442,7 @@ void SendSelectCharPacket(int character, bool existsPIC) {
 	String^ macAddress = GetMac(true);
 
 	if(existsPIC) {
-		String^ PIC = MainForm::TheInstance->tbAutoLoginPIC->Text;
-
-		writeBytes(packet, gcnew array<BYTE>{0x1E, 0x00}); //Character Select (With PIC) OpCode
-		writeString(packet, PIC); //PIC
-		writeInt(packet, character); //Character Number (starts with 1)
-		writeString(packet, macAddress); //Mac Address
-		writeString(packet, GetHWID(true, macAddress)); //HWID
-		SendPacket(packet);
+		
 	}
 	else {
 		writeBytes(packet, gcnew array<BYTE>{0x13, 0x00}); //Character Select (Without PIC) OpCode
@@ -469,23 +455,7 @@ void SendSelectCharPacket(int character, bool existsPIC) {
 
 //Only works for HeavenMS as of now, maybe on other private servers that doesn't check the validity of the fake hwid/mac address in the packets
 void AutoLogin() {
-	if (*(BYTE*)(*(ULONG*)LoginBase + OFS_LoginScreen) == 255) {
-		Log::WriteLineToConsole("AutoLogin: Logging in...");
-		String^ usernameStr = MainForm::TheInstance->tbAutoLoginUsername->Text;
-		String^ passwordStr = MainForm::TheInstance->tbAutoLoginPassword->Text;
-		SendLoginPacket(usernameStr, passwordStr);
-		Sleep(2000);
-
-		int world = MainForm::TheInstance->comboAutoLoginWorld->SelectedIndex;
-		int channel = MainForm::TheInstance->comboAutoLoginChannel->SelectedIndex; 
-		SendCharListRequestPacket(world, channel);
-		Sleep(2000);
-
-		int character = MainForm::TheInstance->comboAutoLoginCharacter->SelectedIndex + 1;
-		bool existsPIC = MainForm::TheInstance->cbAutoLoginPic->Checked;
-		SendSelectCharPacket(character, existsPIC);
-		Log::WriteLineToConsole("AutoLogin: Login Completed");
-	}
+	
 }
 
 void SetLoginHooks(bool enable) {
@@ -505,26 +475,17 @@ void SetLoginHooks(bool enable) {
 //TODO: Maybe just write it on load instead of on load save? Not sure
 //Logo Skip (CLogo::UpdateLogo())
 void MainForm::cbAutoLoginSkipLogo_CheckedChanged(System::Object^  sender, System::EventArgs^  e) {
-	if (this->cbAutoLoginSkipLogo->Checked)
-		WriteMemory(logoSkipAddr, 1, 0x75); //jne 0062F2EB [first byte]
-	else
-		WriteMemory(logoSkipAddr, 1, 0x74); //je 0062F2EB [first byte]
+	
 }
 
 void MainForm::cbAutoLogin_CheckedChanged(System::Object^  sender, System::EventArgs^  e) {
-	if(this->cbAutoLogin->Checked)
-		SetLoginHooks(true);
-	else
-		SetLoginHooks(false);
 	
-	//if (this->cbAutoLogin->Checked)
-		//AutoLogin();
 }
 #pragma endregion
 
 #pragma region Options
 void MainForm::transparencyTrackBar_Scroll(Object^  sender, EventArgs^  e) {
-	this->Opacity = transparencyTrackBar->Value * 0.01;
+	
 }
 #pragma endregion
 #pragma endregion
@@ -654,22 +615,10 @@ void MainForm::comboAttackKey_SelectedIndexChanged(Object^  sender, EventArgs^  
 
 #pragma region Auto Loot
 void MainForm::cbLoot_CheckedChanged(Object^  sender, EventArgs^  e) {
-	if (this->cbLoot->Checked) {
-		if (GlobalRefs::macroLoot == nullptr) {
-			if (String::IsNullOrWhiteSpace(tbLootInterval->Text)) {
-				MessageBox::Show("Error: Loot Interval textbox cannot be empty");
-				this->cbLoot->Checked = false;
-				return;
-			}
-		}
-		this->tAutoLoot->Interval = Convert::ToInt32(tbAttackInterval->Text);
-		this->tAutoLoot->Enabled = true; //cbLoot->Checked
-		MacrosEnabled::bMacroLoot = true;
-	}
-	else {
+	
 		this->tAutoLoot->Enabled = false; 
 		MacrosEnabled::bMacroLoot = false;
-	}
+	
 }
 
 void MainForm::tbLootInterval_KeyPress(Object^  sender, Windows::Forms::KeyPressEventArgs^  e) {
