@@ -1055,6 +1055,22 @@ void MainForm::ResumeAttackTimer() {
 	}
 }
 
+//No Breath (CAvatar::Update())
+void MainForm::cbNoBreath_CheckedChanged(Object^ sender, EventArgs^ e) {
+	if (this->cbNoBreath->Checked)
+		WriteMemory(noBreathAddr, 1, 0x7C); //jl 0045233D [first byte]
+	else
+		WriteMemory(noBreathAddr, 1, 0x7D); //jnl 0045233D [first byte]
+}
+
+//Mob Auto Aggro (CVecCtrlMob::WorkUpdateActive())
+void MainForm::cbMobAutoAggro_CheckedChanged(Object^ sender, EventArgs^ e) {
+	if (this->cbMobAutoAggro->Checked)
+		Jump(mobAutoAggroAddr, Assembly::MobAutoAggroHook, 0); //MobAutoAggroHook CodeCave
+	else
+		WriteMemory(mobAutoAggroAddr, 5, 0xE8, 0xD4, 0x4E, 0xFF, 0xFF); //call 009B19D0 (calls CVecCtrl::WorkUpdateActive())
+}
+
 //Remove at the end, but for now use it to test stuff out (test button on main form)
 #pragma region testing
 

@@ -36,7 +36,7 @@ namespace Timelapse {
 	private: System::Windows::Forms::ToolStripMenuItem^  injectDllToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^  helpToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^  aboutToolStripMenuItem;
-	private: System::Windows::Forms::Label^  label1;
+
 	private: System::Windows::Forms::Label^  lbTitle;
 	private: System::Windows::Forms::PictureBox^  pictureBox2;
 	private: System::Windows::Forms::Panel^  pnlFull;
@@ -392,7 +392,7 @@ private:
 
 
 
-	public: System::Windows::Forms::Button^  bTestButton;
+
 
 
 
@@ -515,6 +515,8 @@ public: System::Windows::Forms::TextBox^ tbHP;
 private: System::Windows::Forms::CheckBox^ cbHP;
 public:
 private: System::Windows::Forms::CheckBox^ cbMP;
+private: System::Windows::Forms::CheckBox^ cbNoBreath;
+private: System::Windows::Forms::CheckBox^ cbMobAutoAggro;
 
 public:
 
@@ -558,7 +560,6 @@ public:
 			this->injectDllToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->helpToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->aboutToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->lbTitle = (gcnew System::Windows::Forms::Label());
 			this->pictureBox2 = (gcnew System::Windows::Forms::PictureBox());
 			this->pnlFull = (gcnew System::Windows::Forms::Panel());
@@ -572,7 +573,6 @@ public:
 			this->label94 = (gcnew System::Windows::Forms::Label());
 			this->lbWalls = (gcnew System::Windows::Forms::Label());
 			this->label92 = (gcnew System::Windows::Forms::Label());
-			this->bTestButton = (gcnew System::Windows::Forms::Button());
 			this->lbInactive = (gcnew System::Windows::Forms::Label());
 			this->lbActive = (gcnew System::Windows::Forms::Label());
 			this->lbThreadID = (gcnew System::Windows::Forms::Label());
@@ -662,6 +662,8 @@ public:
 			this->tAutoAttack = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tAutoLoot = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tPacketLog = (gcnew System::Windows::Forms::Timer(this->components));
+			this->cbNoBreath = (gcnew System::Windows::Forms::CheckBox());
+			this->cbMobAutoAggro = (gcnew System::Windows::Forms::CheckBox());
 			this->MenuStrip->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
 			this->pnlFull->SuspendLayout();
@@ -688,7 +690,7 @@ public:
 			this->MenuStrip->Location = System::Drawing::Point(0, 2);
 			this->MenuStrip->Name = L"MenuStrip";
 			this->MenuStrip->Padding = System::Windows::Forms::Padding(7, 2, 0, 2);
-			this->MenuStrip->Size = System::Drawing::Size(387, 54);
+			this->MenuStrip->Size = System::Drawing::Size(258, 32);
 			this->MenuStrip->TabIndex = 1;
 			this->MenuStrip->Text = L"menuStrip1";
 			// 
@@ -701,7 +703,7 @@ public:
 					this->saveSettingsToolStripMenuItem, this->closeMapleStoryToolStripMenuItem
 			});
 			this->fileToolStripMenuItem->Name = L"fileToolStripMenuItem";
-			this->fileToolStripMenuItem->Size = System::Drawing::Size(56, 50);
+			this->fileToolStripMenuItem->Size = System::Drawing::Size(56, 28);
 			this->fileToolStripMenuItem->Text = L"File";
 			// 
 			// openSettingsToolStripMenuItem
@@ -743,7 +745,7 @@ public:
 					this->hideMSWindowToolStripMenuItem, this->pauseMSToolStripMenuItem, this->injectDllToolStripMenuItem
 			});
 			this->mapleStoryToolStripMenuItem->Name = L"mapleStoryToolStripMenuItem";
-			this->mapleStoryToolStripMenuItem->Size = System::Drawing::Size(126, 50);
+			this->mapleStoryToolStripMenuItem->Size = System::Drawing::Size(126, 28);
 			this->mapleStoryToolStripMenuItem->Text = L"MapleStory";
 			// 
 			// embedMSWindowToolStripMenuItem
@@ -789,7 +791,7 @@ public:
 			// 
 			this->helpToolStripMenuItem->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->aboutToolStripMenuItem });
 			this->helpToolStripMenuItem->Name = L"helpToolStripMenuItem";
-			this->helpToolStripMenuItem->Size = System::Drawing::Size(67, 50);
+			this->helpToolStripMenuItem->Size = System::Drawing::Size(67, 28);
 			this->helpToolStripMenuItem->Text = L"Help";
 			// 
 			// aboutToolStripMenuItem
@@ -801,23 +803,6 @@ public:
 			this->aboutToolStripMenuItem->Size = System::Drawing::Size(164, 34);
 			this->aboutToolStripMenuItem->Text = L"&About";
 			// 
-			// label1
-			// 
-			this->label1->AutoSize = true;
-			this->label1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
-				static_cast<System::Int32>(static_cast<System::Byte>(64)));
-			this->label1->Font = (gcnew System::Drawing::Font(L"Tahoma", 6.75F));
-			this->label1->ForeColor = System::Drawing::Color::Gray;
-			this->label1->Location = System::Drawing::Point(726, 2);
-			this->label1->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(100, 34);
-			this->label1->TabIndex = 3;
-			this->label1->Text = L"MS Version: 83\r\nPrivate Servers";
-			this->label1->MouseDown += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseDown);
-			this->label1->MouseMove += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseMove);
-			this->label1->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseUp);
-			// 
 			// lbTitle
 			// 
 			this->lbTitle->Anchor = System::Windows::Forms::AnchorStyles::None;
@@ -828,9 +813,9 @@ public:
 			this->lbTitle->Location = System::Drawing::Point(44, 11);
 			this->lbTitle->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbTitle->Name = L"lbTitle";
-			this->lbTitle->Size = System::Drawing::Size(191, 24);
+			this->lbTitle->Size = System::Drawing::Size(94, 24);
 			this->lbTitle->TabIndex = 12;
-			this->lbTitle->Text = L"Timelapse Trainer";
+			this->lbTitle->Text = L"挂机中心";
 			this->lbTitle->MouseDown += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseDown);
 			this->lbTitle->MouseMove += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseMove);
 			this->lbTitle->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseUp);
@@ -840,7 +825,7 @@ public:
 			this->pictureBox2->Anchor = System::Windows::Forms::AnchorStyles::None;
 			this->pictureBox2->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"pictureBox2.Image")));
 			this->pictureBox2->Location = System::Drawing::Point(10, 8);
-			this->pictureBox2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pictureBox2->Margin = System::Windows::Forms::Padding(4);
 			this->pictureBox2->Name = L"pictureBox2";
 			this->pictureBox2->Size = System::Drawing::Size(30, 29);
 			this->pictureBox2->SizeMode = System::Windows::Forms::PictureBoxSizeMode::StretchImage;
@@ -864,7 +849,7 @@ public:
 			this->pnlFull->Font = (gcnew System::Drawing::Font(L"Tahoma", 8.25F));
 			this->pnlFull->ForeColor = System::Drawing::Color::White;
 			this->pnlFull->Location = System::Drawing::Point(0, 0);
-			this->pnlFull->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pnlFull->Margin = System::Windows::Forms::Padding(4);
 			this->pnlFull->Name = L"pnlFull";
 			this->pnlFull->Size = System::Drawing::Size(839, 692);
 			this->pnlFull->TabIndex = 13;
@@ -875,10 +860,9 @@ public:
 			// lbMapName
 			// 
 			this->lbMapName->AutoSize = true;
-			this->lbMapName->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(19)), static_cast<System::Int32>(static_cast<System::Byte>(19)),
-				static_cast<System::Int32>(static_cast<System::Byte>(19)));
+			this->lbMapName->BackColor = System::Drawing::Color::White;
 			this->lbMapName->Font = (gcnew System::Drawing::Font(L"Tahoma", 8.25F));
-			this->lbMapName->ForeColor = System::Drawing::Color::Silver;
+			this->lbMapName->ForeColor = System::Drawing::Color::Black;
 			this->lbMapName->Location = System::Drawing::Point(98, 664);
 			this->lbMapName->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->lbMapName->Name = L"lbMapName";
@@ -892,22 +876,22 @@ public:
 			// label21
 			// 
 			this->label21->AutoSize = true;
-			this->label21->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(19)), static_cast<System::Int32>(static_cast<System::Byte>(19)),
-				static_cast<System::Int32>(static_cast<System::Byte>(19)));
+			this->label21->BackColor = System::Drawing::Color::White;
 			this->label21->Font = (gcnew System::Drawing::Font(L"Tahoma", 8.25F));
-			this->label21->ForeColor = System::Drawing::Color::Silver;
+			this->label21->ForeColor = System::Drawing::Color::Black;
 			this->label21->Location = System::Drawing::Point(8, 664);
 			this->label21->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label21->Name = L"label21";
-			this->label21->Size = System::Drawing::Size(95, 21);
+			this->label21->Size = System::Drawing::Size(84, 21);
 			this->label21->TabIndex = 22;
-			this->label21->Text = L"Map Name:";
+			this->label21->Text = L"地图名称:";
 			this->label21->MouseDown += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseDown);
 			this->label21->MouseMove += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseMove);
 			this->label21->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseUp);
 			// 
 			// btnMinimize
 			// 
+			this->btnMinimize->BackColor = System::Drawing::Color::DimGray;
 			this->btnMinimize->FlatAppearance->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)));
 			this->btnMinimize->FlatAppearance->BorderSize = 0;
@@ -919,7 +903,7 @@ public:
 				static_cast<System::Byte>(0)));
 			this->btnMinimize->ForeColor = System::Drawing::Color::Silver;
 			this->btnMinimize->Location = System::Drawing::Point(741, -1);
-			this->btnMinimize->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnMinimize->Margin = System::Windows::Forms::Padding(4);
 			this->btnMinimize->Name = L"btnMinimize";
 			this->btnMinimize->Size = System::Drawing::Size(44, 40);
 			this->btnMinimize->TabIndex = 9;
@@ -938,7 +922,6 @@ public:
 			this->pnlMiddle->Controls->Add(this->label94);
 			this->pnlMiddle->Controls->Add(this->lbWalls);
 			this->pnlMiddle->Controls->Add(this->label92);
-			this->pnlMiddle->Controls->Add(this->bTestButton);
 			this->pnlMiddle->Controls->Add(this->lbInactive);
 			this->pnlMiddle->Controls->Add(this->lbActive);
 			this->pnlMiddle->Controls->Add(this->lbThreadID);
@@ -984,11 +967,10 @@ public:
 			this->pnlMiddle->Controls->Add(this->label5);
 			this->pnlMiddle->Controls->Add(this->label4);
 			this->pnlMiddle->Controls->Add(this->label3);
-			this->pnlMiddle->Controls->Add(this->label1);
 			this->pnlMiddle->Controls->Add(this->MenuStrip);
 			this->pnlMiddle->Controls->Add(this->tabControl1);
 			this->pnlMiddle->Location = System::Drawing::Point(0, 38);
-			this->pnlMiddle->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->pnlMiddle->Margin = System::Windows::Forms::Padding(4);
 			this->pnlMiddle->Name = L"pnlMiddle";
 			this->pnlMiddle->Size = System::Drawing::Size(839, 615);
 			this->pnlMiddle->TabIndex = 3;
@@ -1064,19 +1046,6 @@ public:
 			this->label92->Size = System::Drawing::Size(56, 21);
 			this->label92->TabIndex = 54;
 			this->label92->Text = L"Walls:";
-			// 
-			// bTestButton
-			// 
-			this->bTestButton->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
-			this->bTestButton->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->bTestButton->Location = System::Drawing::Point(612, 4);
-			this->bTestButton->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
-			this->bTestButton->Name = L"bTestButton";
-			this->bTestButton->Size = System::Drawing::Size(84, 34);
-			this->bTestButton->TabIndex = 51;
-			this->bTestButton->Text = L"Test";
-			this->bTestButton->UseVisualStyleBackColor = true;
-			this->bTestButton->Click += gcnew System::EventHandler(this, &MainForm::bTestButton_Click);
 			// 
 			// lbInactive
 			// 
@@ -1736,9 +1705,9 @@ public:
 			this->label3->Location = System::Drawing::Point(602, 54);
 			this->label3->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(79, 37);
+			this->label3->Size = System::Drawing::Size(90, 37);
 			this->label3->TabIndex = 4;
-			this->label3->Text = L"Info:";
+			this->label3->Text = L"信息:";
 			this->label3->MouseDown += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseDown);
 			this->label3->MouseMove += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseMove);
 			this->label3->MouseUp += gcnew System::Windows::Forms::MouseEventHandler(this, &MainForm::pnlFull_MouseUp);
@@ -1748,7 +1717,7 @@ public:
 			this->tabControl1->Controls->Add(this->tabPage2);
 			this->tabControl1->ForeColor = System::Drawing::Color::White;
 			this->tabControl1->Location = System::Drawing::Point(3, 40);
-			this->tabControl1->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabControl1->Margin = System::Windows::Forms::Padding(4);
 			this->tabControl1->Name = L"tabControl1";
 			this->tabControl1->SelectedIndex = 0;
 			this->tabControl1->Size = System::Drawing::Size(597, 569);
@@ -1762,18 +1731,18 @@ public:
 			this->tabPage2->Controls->Add(this->panel2);
 			this->tabPage2->ForeColor = System::Drawing::Color::White;
 			this->tabPage2->Location = System::Drawing::Point(4, 30);
-			this->tabPage2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabPage2->Margin = System::Windows::Forms::Padding(4);
 			this->tabPage2->Name = L"tabPage2";
-			this->tabPage2->Padding = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabPage2->Padding = System::Windows::Forms::Padding(4);
 			this->tabPage2->Size = System::Drawing::Size(589, 535);
 			this->tabPage2->TabIndex = 1;
-			this->tabPage2->Text = L"Bots";
+			this->tabPage2->Text = L"功能";
 			// 
 			// tabControl3
 			// 
 			this->tabControl3->Controls->Add(this->tabPage11);
 			this->tabControl3->Location = System::Drawing::Point(-9, 209);
-			this->tabControl3->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabControl3->Margin = System::Windows::Forms::Padding(4);
 			this->tabControl3->Name = L"tabControl3";
 			this->tabControl3->SelectedIndex = 0;
 			this->tabControl3->Size = System::Drawing::Size(603, 330);
@@ -1790,23 +1759,23 @@ public:
 			this->tabPage11->Controls->Add(this->panel5);
 			this->tabPage11->Controls->Add(this->lvBuff);
 			this->tabPage11->Location = System::Drawing::Point(4, 30);
-			this->tabPage11->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabPage11->Margin = System::Windows::Forms::Padding(4);
 			this->tabPage11->Name = L"tabPage11";
-			this->tabPage11->Padding = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tabPage11->Padding = System::Windows::Forms::Padding(4);
 			this->tabPage11->Size = System::Drawing::Size(595, 296);
 			this->tabPage11->TabIndex = 1;
-			this->tabPage11->Text = L"Auto Buff";
+			this->tabPage11->Text = L"自动加BUFF";
 			// 
 			// bBuffEnableAll
 			// 
 			this->bBuffEnableAll->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
 			this->bBuffEnableAll->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->bBuffEnableAll->Location = System::Drawing::Point(397, 218);
-			this->bBuffEnableAll->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->bBuffEnableAll->Margin = System::Windows::Forms::Padding(4);
 			this->bBuffEnableAll->Name = L"bBuffEnableAll";
 			this->bBuffEnableAll->Size = System::Drawing::Size(186, 34);
 			this->bBuffEnableAll->TabIndex = 15;
-			this->bBuffEnableAll->Text = L"Enable All";
+			this->bBuffEnableAll->Text = L"全部启用";
 			this->bBuffEnableAll->UseVisualStyleBackColor = true;
 			this->bBuffEnableAll->Click += gcnew System::EventHandler(this, &MainForm::bBuffEnableAll_Click);
 			// 
@@ -1815,11 +1784,11 @@ public:
 			this->bBuffDisableAll->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
 			this->bBuffDisableAll->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->bBuffDisableAll->Location = System::Drawing::Point(397, 256);
-			this->bBuffDisableAll->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->bBuffDisableAll->Margin = System::Windows::Forms::Padding(4);
 			this->bBuffDisableAll->Name = L"bBuffDisableAll";
 			this->bBuffDisableAll->Size = System::Drawing::Size(186, 34);
 			this->bBuffDisableAll->TabIndex = 14;
-			this->bBuffDisableAll->Text = L"Disable All";
+			this->bBuffDisableAll->Text = L"全部禁用";
 			this->bBuffDisableAll->UseVisualStyleBackColor = true;
 			this->bBuffDisableAll->Click += gcnew System::EventHandler(this, &MainForm::bBuffDisableAll_Click);
 			// 
@@ -1828,11 +1797,11 @@ public:
 			this->bBuffRemove->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
 			this->bBuffRemove->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->bBuffRemove->Location = System::Drawing::Point(207, 254);
-			this->bBuffRemove->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->bBuffRemove->Margin = System::Windows::Forms::Padding(4);
 			this->bBuffRemove->Name = L"bBuffRemove";
 			this->bBuffRemove->Size = System::Drawing::Size(188, 35);
 			this->bBuffRemove->TabIndex = 13;
-			this->bBuffRemove->Text = L"Remove Selected";
+			this->bBuffRemove->Text = L"清除选中";
 			this->bBuffRemove->UseVisualStyleBackColor = true;
 			this->bBuffRemove->Click += gcnew System::EventHandler(this, &MainForm::bBuffRemove_Click);
 			// 
@@ -1841,11 +1810,11 @@ public:
 			this->bBuffClear->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
 			this->bBuffClear->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->bBuffClear->Location = System::Drawing::Point(8, 254);
-			this->bBuffClear->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->bBuffClear->Margin = System::Windows::Forms::Padding(4);
 			this->bBuffClear->Name = L"bBuffClear";
 			this->bBuffClear->Size = System::Drawing::Size(197, 35);
 			this->bBuffClear->TabIndex = 12;
-			this->bBuffClear->Text = L"Clear All";
+			this->bBuffClear->Text = L"清除全部";
 			this->bBuffClear->UseVisualStyleBackColor = true;
 			this->bBuffClear->Click += gcnew System::EventHandler(this, &MainForm::bBuffClear_Click);
 			// 
@@ -1859,7 +1828,7 @@ public:
 			this->panel5->Controls->Add(this->label41);
 			this->panel5->Controls->Add(this->comboBuffKey);
 			this->panel5->Location = System::Drawing::Point(397, 6);
-			this->panel5->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->panel5->Margin = System::Windows::Forms::Padding(4);
 			this->panel5->Name = L"panel5";
 			this->panel5->Size = System::Drawing::Size(185, 163);
 			this->panel5->TabIndex = 5;
@@ -1871,7 +1840,7 @@ public:
 			this->tbBuffName->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbBuffName->ForeColor = System::Drawing::Color::White;
 			this->tbBuffName->Location = System::Drawing::Point(60, 8);
-			this->tbBuffName->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbBuffName->Margin = System::Windows::Forms::Padding(4);
 			this->tbBuffName->Name = L"tbBuffName";
 			this->tbBuffName->Size = System::Drawing::Size(116, 27);
 			this->tbBuffName->TabIndex = 12;
@@ -1883,11 +1852,11 @@ public:
 			this->bBuffAdd->FlatAppearance->BorderColor = System::Drawing::Color::Gray;
 			this->bBuffAdd->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->bBuffAdd->Location = System::Drawing::Point(8, 124);
-			this->bBuffAdd->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->bBuffAdd->Margin = System::Windows::Forms::Padding(4);
 			this->bBuffAdd->Name = L"bBuffAdd";
 			this->bBuffAdd->Size = System::Drawing::Size(170, 29);
 			this->bBuffAdd->TabIndex = 11;
-			this->bBuffAdd->Text = L"Add";
+			this->bBuffAdd->Text = L"添加";
 			this->bBuffAdd->UseVisualStyleBackColor = true;
 			this->bBuffAdd->Click += gcnew System::EventHandler(this, &MainForm::bBuffAdd_Click);
 			// 
@@ -1898,7 +1867,7 @@ public:
 			this->tbBuffInterval->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbBuffInterval->ForeColor = System::Drawing::Color::White;
 			this->tbBuffInterval->Location = System::Drawing::Point(123, 46);
-			this->tbBuffInterval->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbBuffInterval->Margin = System::Windows::Forms::Padding(4);
 			this->tbBuffInterval->Name = L"tbBuffInterval";
 			this->tbBuffInterval->Size = System::Drawing::Size(53, 27);
 			this->tbBuffInterval->TabIndex = 3;
@@ -1912,9 +1881,9 @@ public:
 			this->label40->Location = System::Drawing::Point(3, 12);
 			this->label40->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label40->Name = L"label40";
-			this->label40->Size = System::Drawing::Size(59, 21);
+			this->label40->Size = System::Drawing::Size(50, 21);
 			this->label40->TabIndex = 10;
-			this->label40->Text = L"Name:";
+			this->label40->Text = L"名称:";
 			// 
 			// label41
 			// 
@@ -1923,9 +1892,9 @@ public:
 			this->label41->Location = System::Drawing::Point(4, 50);
 			this->label41->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label41->Name = L"label41";
-			this->label41->Size = System::Drawing::Size(100, 21);
+			this->label41->Size = System::Drawing::Size(81, 21);
 			this->label41->TabIndex = 7;
-			this->label41->Text = L"Interval [s]:";
+			this->label41->Text = L"间隔[秒]:";
 			// 
 			// comboBuffKey
 			// 
@@ -1941,7 +1910,7 @@ public:
 					L" 0", L" 1", L" 2", L" 3", L" 4", L" 5", L" 6", L" 7", L" 8", L" 9"
 			});
 			this->comboBuffKey->Location = System::Drawing::Point(8, 84);
-			this->comboBuffKey->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->comboBuffKey->Margin = System::Windows::Forms::Padding(4);
 			this->comboBuffKey->Name = L"comboBuffKey";
 			this->comboBuffKey->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->comboBuffKey->Size = System::Drawing::Size(167, 29);
@@ -1963,7 +1932,7 @@ public:
 			this->lvBuff->HeaderStyle = System::Windows::Forms::ColumnHeaderStyle::Nonclickable;
 			this->lvBuff->HideSelection = false;
 			this->lvBuff->Location = System::Drawing::Point(9, 6);
-			this->lvBuff->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->lvBuff->Margin = System::Windows::Forms::Padding(4);
 			this->lvBuff->Name = L"lvBuff";
 			this->lvBuff->Size = System::Drawing::Size(384, 246);
 			this->lvBuff->TabIndex = 0;
@@ -1972,25 +1941,27 @@ public:
 			// 
 			// lvBuffHeaderName
 			// 
-			this->lvBuffHeaderName->Text = L"Name";
+			this->lvBuffHeaderName->Text = L"名称";
 			this->lvBuffHeaderName->Width = 100;
 			// 
 			// lvBuffHeaderKey
 			// 
 			this->lvBuffHeaderKey->DisplayIndex = 2;
-			this->lvBuffHeaderKey->Text = L"Key";
+			this->lvBuffHeaderKey->Text = L"按键";
 			// 
 			// lvBuffHeaderInterval
 			// 
 			this->lvBuffHeaderInterval->DisplayIndex = 1;
-			this->lvBuffHeaderInterval->Text = L"Interval [ms]";
-			this->lvBuffHeaderInterval->Width = 80;
+			this->lvBuffHeaderInterval->Text = L"间隔[秒]";
+			this->lvBuffHeaderInterval->Width = 116;
 			// 
 			// panel2
 			// 
 			this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)));
 			this->panel2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->panel2->Controls->Add(this->cbMobAutoAggro);
+			this->panel2->Controls->Add(this->cbNoBreath);
 			this->panel2->Controls->Add(this->MPPotDelay);
 			this->panel2->Controls->Add(this->HPPotDelay);
 			this->panel2->Controls->Add(this->label93);
@@ -2010,7 +1981,7 @@ public:
 			this->panel2->Controls->Add(this->cbHP);
 			this->panel2->Controls->Add(this->cbMP);
 			this->panel2->Location = System::Drawing::Point(9, 8);
-			this->panel2->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->panel2->Margin = System::Windows::Forms::Padding(4);
 			this->panel2->Name = L"panel2";
 			this->panel2->Size = System::Drawing::Size(566, 192);
 			this->panel2->TabIndex = 7;
@@ -2022,7 +1993,7 @@ public:
 			this->MPPotDelay->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->MPPotDelay->ForeColor = System::Drawing::Color::White;
 			this->MPPotDelay->Location = System::Drawing::Point(336, 38);
-			this->MPPotDelay->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->MPPotDelay->Margin = System::Windows::Forms::Padding(4);
 			this->MPPotDelay->Name = L"MPPotDelay";
 			this->MPPotDelay->Size = System::Drawing::Size(84, 27);
 			this->MPPotDelay->TabIndex = 14;
@@ -2036,7 +2007,7 @@ public:
 			this->HPPotDelay->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->HPPotDelay->ForeColor = System::Drawing::Color::White;
 			this->HPPotDelay->Location = System::Drawing::Point(336, 4);
-			this->HPPotDelay->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->HPPotDelay->Margin = System::Windows::Forms::Padding(4);
 			this->HPPotDelay->Name = L"HPPotDelay";
 			this->HPPotDelay->Size = System::Drawing::Size(84, 27);
 			this->HPPotDelay->TabIndex = 13;
@@ -2051,9 +2022,9 @@ public:
 			this->label93->Location = System::Drawing::Point(248, 42);
 			this->label93->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label93->Name = L"label93";
-			this->label93->Size = System::Drawing::Size(94, 21);
+			this->label93->Size = System::Drawing::Size(98, 21);
 			this->label93->TabIndex = 12;
-			this->label93->Text = L"Delay[ms]:";
+			this->label93->Text = L"延迟[毫秒]:";
 			// 
 			// label91
 			// 
@@ -2062,9 +2033,9 @@ public:
 			this->label91->Location = System::Drawing::Point(248, 7);
 			this->label91->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label91->Name = L"label91";
-			this->label91->Size = System::Drawing::Size(94, 21);
+			this->label91->Size = System::Drawing::Size(98, 21);
 			this->label91->TabIndex = 11;
-			this->label91->Text = L"Delay[ms]:";
+			this->label91->Text = L"延迟[毫秒]:";
 			// 
 			// tbAttackInterval
 			// 
@@ -2073,7 +2044,7 @@ public:
 			this->tbAttackInterval->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbAttackInterval->ForeColor = System::Drawing::Color::White;
 			this->tbAttackInterval->Location = System::Drawing::Point(336, 73);
-			this->tbAttackInterval->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbAttackInterval->Margin = System::Windows::Forms::Padding(4);
 			this->tbAttackInterval->Name = L"tbAttackInterval";
 			this->tbAttackInterval->Size = System::Drawing::Size(84, 27);
 			this->tbAttackInterval->TabIndex = 3;
@@ -2089,7 +2060,7 @@ public:
 			this->tbAttackMob->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbAttackMob->ForeColor = System::Drawing::Color::White;
 			this->tbAttackMob->Location = System::Drawing::Point(198, 73);
-			this->tbAttackMob->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbAttackMob->Margin = System::Windows::Forms::Padding(4);
 			this->tbAttackMob->Name = L"tbAttackMob";
 			this->tbAttackMob->Size = System::Drawing::Size(41, 27);
 			this->tbAttackMob->TabIndex = 9;
@@ -2105,9 +2076,9 @@ public:
 			this->label28->Location = System::Drawing::Point(248, 76);
 			this->label28->Margin = System::Windows::Forms::Padding(4, 0, 4, 0);
 			this->label28->Name = L"label28";
-			this->label28->Size = System::Drawing::Size(94, 21);
+			this->label28->Size = System::Drawing::Size(98, 21);
 			this->label28->TabIndex = 7;
-			this->label28->Text = L"Delay[ms]:";
+			this->label28->Text = L"延迟[毫秒]:";
 			// 
 			// label27
 			// 
@@ -2153,7 +2124,7 @@ public:
 					L" 0", L" 1", L" 2", L" 3", L" 4", L" 5", L" 6", L" 7", L" 8", L" 9"
 			});
 			this->comboAttackKey->Location = System::Drawing::Point(431, 73);
-			this->comboAttackKey->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->comboAttackKey->Margin = System::Windows::Forms::Padding(4);
 			this->comboAttackKey->Name = L"comboAttackKey";
 			this->comboAttackKey->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->comboAttackKey->Size = System::Drawing::Size(122, 29);
@@ -2175,7 +2146,7 @@ public:
 					L" 2", L" 3", L" 4", L" 5", L" 6", L" 7", L" 8", L" 9"
 			});
 			this->comboMPKey->Location = System::Drawing::Point(431, 38);
-			this->comboMPKey->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->comboMPKey->Margin = System::Windows::Forms::Padding(4);
 			this->comboMPKey->Name = L"comboMPKey";
 			this->comboMPKey->Size = System::Drawing::Size(122, 29);
 			this->comboMPKey->TabIndex = 6;
@@ -2189,11 +2160,11 @@ public:
 			this->cbAttack->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->cbAttack->ForeColor = System::Drawing::Color::White;
 			this->cbAttack->Location = System::Drawing::Point(8, 73);
-			this->cbAttack->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->cbAttack->Margin = System::Windows::Forms::Padding(4);
 			this->cbAttack->Name = L"cbAttack";
-			this->cbAttack->Size = System::Drawing::Size(119, 25);
+			this->cbAttack->Size = System::Drawing::Size(99, 25);
 			this->cbAttack->TabIndex = 1;
-			this->cbAttack->Text = L"Auto Attack";
+			this->cbAttack->Text = L"自动攻击";
 			this->cbAttack->UseVisualStyleBackColor = false;
 			this->cbAttack->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbAttack_CheckedChanged);
 			// 
@@ -2211,7 +2182,7 @@ public:
 					L" 2", L" 3", L" 4", L" 5", L" 6", L" 7", L" 8", L" 9"
 			});
 			this->comboHPKey->Location = System::Drawing::Point(431, 4);
-			this->comboHPKey->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->comboHPKey->Margin = System::Windows::Forms::Padding(4);
 			this->comboHPKey->Name = L"comboHPKey";
 			this->comboHPKey->RightToLeft = System::Windows::Forms::RightToLeft::No;
 			this->comboHPKey->Size = System::Drawing::Size(122, 29);
@@ -2226,7 +2197,7 @@ public:
 			this->tbMP->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbMP->ForeColor = System::Drawing::Color::White;
 			this->tbMP->Location = System::Drawing::Point(153, 38);
-			this->tbMP->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbMP->Margin = System::Windows::Forms::Padding(4);
 			this->tbMP->Name = L"tbMP";
 			this->tbMP->Size = System::Drawing::Size(86, 27);
 			this->tbMP->TabIndex = 4;
@@ -2241,7 +2212,7 @@ public:
 			this->tbHP->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
 			this->tbHP->ForeColor = System::Drawing::Color::White;
 			this->tbHP->Location = System::Drawing::Point(153, 4);
-			this->tbHP->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->tbHP->Margin = System::Windows::Forms::Padding(4);
 			this->tbHP->Name = L"tbHP";
 			this->tbHP->Size = System::Drawing::Size(86, 27);
 			this->tbHP->TabIndex = 3;
@@ -2256,11 +2227,11 @@ public:
 			this->cbHP->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->cbHP->ForeColor = System::Drawing::Color::White;
 			this->cbHP->Location = System::Drawing::Point(8, 4);
-			this->cbHP->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->cbHP->Margin = System::Windows::Forms::Padding(4);
 			this->cbHP->Name = L"cbHP";
-			this->cbHP->Size = System::Drawing::Size(91, 25);
+			this->cbHP->Size = System::Drawing::Size(99, 25);
 			this->cbHP->TabIndex = 1;
-			this->cbHP->Text = L"Auto HP";
+			this->cbHP->Text = L"自动吃血";
 			this->cbHP->UseVisualStyleBackColor = false;
 			this->cbHP->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbHP_CheckedChanged);
 			// 
@@ -2271,17 +2242,17 @@ public:
 			this->cbMP->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
 			this->cbMP->ForeColor = System::Drawing::Color::White;
 			this->cbMP->Location = System::Drawing::Point(8, 38);
-			this->cbMP->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->cbMP->Margin = System::Windows::Forms::Padding(4);
 			this->cbMP->Name = L"cbMP";
-			this->cbMP->Size = System::Drawing::Size(93, 25);
+			this->cbMP->Size = System::Drawing::Size(99, 25);
 			this->cbMP->TabIndex = 2;
-			this->cbMP->Text = L"Auto MP";
+			this->cbMP->Text = L"自动吃蓝";
 			this->cbMP->UseVisualStyleBackColor = false;
 			this->cbMP->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbMP_CheckedChanged);
 			// 
 			// btnClose
 			// 
-			this->btnClose->BackColor = System::Drawing::Color::Transparent;
+			this->btnClose->BackColor = System::Drawing::Color::DimGray;
 			this->btnClose->FlatAppearance->BorderColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)));
 			this->btnClose->FlatAppearance->BorderSize = 0;
@@ -2292,8 +2263,8 @@ public:
 			this->btnClose->Font = (gcnew System::Drawing::Font(L"Lucida Console", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnClose->ForeColor = System::Drawing::Color::Firebrick;
-			this->btnClose->Location = System::Drawing::Point(780, -1);
-			this->btnClose->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->btnClose->Location = System::Drawing::Point(788, -1);
+			this->btnClose->Margin = System::Windows::Forms::Padding(4);
 			this->btnClose->Name = L"btnClose";
 			this->btnClose->Size = System::Drawing::Size(44, 42);
 			this->btnClose->TabIndex = 8;
@@ -2320,6 +2291,35 @@ public:
 			this->tPacketLog->Interval = 3000;
 			this->tPacketLog->Tick += gcnew System::EventHandler(this, &MainForm::tPacketLog_Tick);
 			// 
+			// cbNoBreath
+			// 
+			this->cbNoBreath->AutoSize = true;
+			this->cbNoBreath->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
+			this->cbNoBreath->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->cbNoBreath->ForeColor = System::Drawing::Color::White;
+			this->cbNoBreath->Location = System::Drawing::Point(8, 110);
+			this->cbNoBreath->Margin = System::Windows::Forms::Padding(4);
+			this->cbNoBreath->Name = L"cbNoBreath";
+			this->cbNoBreath->Size = System::Drawing::Size(99, 25);
+			this->cbNoBreath->TabIndex = 15;
+			this->cbNoBreath->Text = L"取消呼吸";
+			this->cbNoBreath->UseVisualStyleBackColor = false;
+			this->cbNoBreath->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbNoBreath_CheckedChanged);
+			// 
+			// cbMobAutoAggro
+			// 
+			this->cbMobAutoAggro->AutoSize = true;
+			this->cbMobAutoAggro->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
+			this->cbMobAutoAggro->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->cbMobAutoAggro->ForeColor = System::Drawing::Color::White;
+			this->cbMobAutoAggro->Location = System::Drawing::Point(134, 110);
+			this->cbMobAutoAggro->Margin = System::Windows::Forms::Padding(4);
+			this->cbMobAutoAggro->Name = L"cbMobAutoAggro";
+			this->cbMobAutoAggro->Size = System::Drawing::Size(99, 25);
+			this->cbMobAutoAggro->TabIndex = 24;
+			this->cbMobAutoAggro->Text = L"怪物跟随";
+			this->cbMobAutoAggro->UseVisualStyleBackColor = false;
+			this->cbMobAutoAggro->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbMobAutoAggro_CheckedChanged);// 
 			// MainForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 18);
@@ -2331,7 +2331,7 @@ public:
 			this->Controls->Add(this->pnlFull);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
-			this->Margin = System::Windows::Forms::Padding(4, 4, 4, 4);
+			this->Margin = System::Windows::Forms::Padding(4);
 			this->MaximizeBox = false;
 			this->MinimizeBox = false;
 			this->Name = L"MainForm";
@@ -2412,6 +2412,8 @@ public:
 	private: System::Void tbWallVacRangeX_KeyPress(System::Object^  sender, System::Windows::Forms::KeyPressEventArgs^  e);
 	private: System::Void tbWallVacRangeY_KeyPress(System::Object^  sender, System::Windows::Forms::KeyPressEventArgs^  e);
 
+	private: System::Void cbMobAutoAggro_CheckedChanged(System::Object^ sender, System::EventArgs^ e);
+	private: System::Void cbNoBreath_CheckedChanged(System::Object^ sender, System::EventArgs^ e);
 	private: System::Void bSendMount_Click(System::Object^  sender, System::EventArgs^  e);
 	private: System::Void bSendSuicide_Click(System::Object^  sender, System::EventArgs^  e);
 	private: System::Void bSendDrop10_Click(System::Object^  sender, System::EventArgs^  e);
