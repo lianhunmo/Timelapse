@@ -103,46 +103,122 @@ ref class PriorityQueue {
 public:
 	static cliext::priority_queue<KeyMacro^>^ macroQueue = gcnew cliext::priority_queue<KeyMacro^>();
 	static bool closeMacroQueue = false;
+	static bool isAttackPaused = false;  // ��������ǹ����Ƿ���ͣ
+	static System::DateTime attackPausedTime;  // ������������ͣ��ʱ��
+
+	// ��������ͣ�����ĺ���
+	static void PauseAttackForBuff() {
+		if (!isAttackPaused) {
+			isAttackPaused = true;
+			attackPausedTime = System::DateTime::Now;
+
+			// ֪ͨ��������ͣ����
+			if (Timelapse::MainForm::TheInstance != nullptr) {
+				Timelapse::MainForm::TheInstance->Invoke(gcnew Action(Timelapse::MainForm::TheInstance,
+					&Timelapse::MainForm::PauseAttackTimer));
+			}
+		}
+	}
+
+	// �������ָ������ĺ���
+	static void ResumeAttackIfNeeded() {
+		if (isAttackPaused) {
+			TimeSpan elapsedTime = System::DateTime::Now - attackPausedTime;
+			if (elapsedTime.TotalMilliseconds >= 2000) {
+				isAttackPaused = false;
+
+				// ֪ͨ������ָ�����
+				if (Timelapse::MainForm::TheInstance != nullptr) {
+					Timelapse::MainForm::TheInstance->Invoke(gcnew Action(Timelapse::MainForm::TheInstance,
+						&Timelapse::MainForm::ResumeAttackTimer));
+				}
+			}
+		}
+	}
 
 	static void MacroQueueWorker() {
-		if (GlobalVars::mapleWindow == nullptr) 
+		if (GlobalVars::mapleWindow == nullptr)
 			GlobalVars::mapleWindow = GetMSWindowHandle();
 
-		while(!closeMacroQueue) {
-			if (macroQueue == nullptr || macroQueue->empty())
+		while (!closeMacroQueue) {
+			// ÿ��ѭ������Ƿ���Ҫ�ָ�����
+			ResumeAttackIfNeeded();
+
+			if (macroQueue == nullptr || macroQueue->empty()) {
+				Threading::Thread::Sleep(10); // ����æ�ȴ�
 				continue;
-			
+			}
+
 			Threading::Monitor::Enter(macroQueue);
-			KeyMacro ^key = macroQueue->top();
-			macroQueue->pop();		
+			KeyMacro^ key = macroQueue->top();
+			macroQueue->pop();
 			if (DBG_Macro) Log::WriteLineToConsole("MacroQueueSizeAfterPop: " + macroQueue->size());
 
-			switch(key->macroType) {
-				case MacroType::BUFFMACRO:
-					if (HelperFuncs::IsInGame()) {
+			switch (key->macroType) {
+			case MacroType::BUFFMACRO:
+				if (HelperFuncs::IsInGame()) {
+					// ����buffǰ��ͣ����
+					PauseAttackForBuff();
+					// ����buff����
+					Sleep(1500);
+					KeyMacro::PressKey(key->keyCode);
+				}
+				break;
+			case MacroType::HPPOTMACRO:
+				if (MacrosEnabled::bMacroHP && HelperFuncs::IsInGame()) {
+					// �����������ͣ��������HP��
+					if (isAttackPaused) {
+						// ��HP�����·Żض��У��Ժ���
+						macroQueue->push(key);
+					}
+					else {
 						KeyMacro::PressKey(key->keyCode);
 					}
-					break;
-				case MacroType::HPPOTMACRO:
-					if (MacrosEnabled::bMacroHP && HelperFuncs::IsInGame()) {
+				}
+				break;
+			case MacroType::MPPOTMACRO:
+				if (MacrosEnabled::bMacroMP && HelperFuncs::IsInGame()) {
+					// �����������ͣ��������MP��
+					if (isAttackPaused) {
+						// ��MP�����·Żض��У��Ժ���
+						macroQueue->push(key);
+					}
+					else {
 						KeyMacro::PressKey(key->keyCode);
 					}
-					break;
-				case MacroType::MPPOTMACRO:
-					if (MacrosEnabled::bMacroMP && HelperFuncs::IsInGame()) {
-						KeyMacro::PressKey(key->keyCode);
+				}
+				break;
+			case MacroType::LOOTMACRO:
+				if (MacrosEnabled::bMacroLoot && HelperFuncs::ValidToLoot()) {
+					// �����������ͣ��������ʰȡ��
+					if (isAttackPaused) {
+						macroQueue->push(key);
 					}
-					break;
-				case MacroType::LOOTMACRO:
-					if (MacrosEnabled::bMacroLoot && HelperFuncs::ValidToLoot())
+					else {
 						KeyMacro::SpamSendKey(key->keyCode, 2);
-					break;
-				case MacroType::ATTACKMACRO:
-					if (MacrosEnabled::bMacroAttack && HelperFuncs::ValidToAttack())
-						KeyMacro::SpamSendKey(key->keyCode, 2);
-					break;
+					}
+				}
+				break;
+			case MacroType::ATTACKMACRO:
+				if (MacrosEnabled::bMacroAttack && HelperFuncs::ValidToAttack()) {
+					// �����������ͣ������������
+					if (isAttackPaused) {
+						macroQueue->push(key);
+					}
+					else {
+						if (String::IsNullOrWhiteSpace(Timelapse::MainForm::TheInstance->tbAttackMob->Text)) break;
+						const int mobCntAttackLimit = Convert::ToUInt32(Timelapse::MainForm::TheInstance->tbAttackMob->Text);
+						const int mobCntCurrent = ReadPointer(MobPoolBase, OFS_MobCount);
+
+						if (mobCntCurrent > mobCntAttackLimit) {
+							KeyMacro::SpamSendKey(key->keyCode, 2);
+						}
+					}
+				}
+				break;
 			}
 			Threading::Monitor::Exit(macroQueue);
+			Threading::Thread::Sleep(10); // ������Ϣ����CPUռ�ù���
 		}
 	}
 };

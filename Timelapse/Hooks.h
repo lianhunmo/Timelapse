@@ -116,9 +116,7 @@ inline bool __stdcall shouldItemBeFiltered() {
 }
 
 inline void __stdcall mobLog() {
-	String^ mobName = findMobNameFromID(mobLogged);
-	if (mobLogged > 0 && !Timelapse::MainForm::TheInstance->lbMobSearchLog->Items->Contains(mobName + " (" + mobLogged.ToString() + ")"))
-		Timelapse::MainForm::TheInstance->lbMobSearchLog->Items->Add(mobName + " (" + mobLogged.ToString() + ")");
+
 }
 
 inline bool __stdcall shouldMobBeFiltered() {
