@@ -1063,6 +1063,17 @@ void MainForm::cbNoBreath_CheckedChanged(Object^ sender, EventArgs^ e) {
 		WriteMemory(noBreathAddr, 1, 0x7D); //jnl 0045233D [first byte]
 }
 
+void MainForm::cbFullScreenPetLooting_CheckedChanged(Object^ sender, EventArgs^ e) {
+	if (this->cbFullScreenPetLooting->Checked) {
+		WriteMemory(fullScreenPetLooting1, 2, 0x90, 0x90);
+		WriteMemory(fullScreenPetLooting2, 2, 0x90, 0x90);
+	}
+	else {
+		WriteMemory(fullScreenPetLooting1, 2, 0x74, 0x1F);
+		WriteMemory(fullScreenPetLooting2, 2, 0x74, 0x07);
+	}
+}
+
 //Mob Auto Aggro (CVecCtrlMob::WorkUpdateActive())
 void MainForm::cbMobAutoAggro_CheckedChanged(Object^ sender, EventArgs^ e) {
 	if (this->cbMobAutoAggro->Checked)

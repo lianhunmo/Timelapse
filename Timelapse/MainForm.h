@@ -517,6 +517,7 @@ public:
 private: System::Windows::Forms::CheckBox^ cbMP;
 private: System::Windows::Forms::CheckBox^ cbNoBreath;
 private: System::Windows::Forms::CheckBox^ cbMobAutoAggro;
+private: System::Windows::Forms::CheckBox^ cbFullScreenPetLooting;
 
 public:
 
@@ -638,6 +639,9 @@ public:
 			this->lvBuffHeaderKey = (gcnew System::Windows::Forms::ColumnHeader());
 			this->lvBuffHeaderInterval = (gcnew System::Windows::Forms::ColumnHeader());
 			this->panel2 = (gcnew System::Windows::Forms::Panel());
+			this->cbFullScreenPetLooting = (gcnew System::Windows::Forms::CheckBox());
+			this->cbMobAutoAggro = (gcnew System::Windows::Forms::CheckBox());
+			this->cbNoBreath = (gcnew System::Windows::Forms::CheckBox());
 			this->MPPotDelay = (gcnew System::Windows::Forms::TextBox());
 			this->HPPotDelay = (gcnew System::Windows::Forms::TextBox());
 			this->label93 = (gcnew System::Windows::Forms::Label());
@@ -662,8 +666,6 @@ public:
 			this->tAutoAttack = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tAutoLoot = (gcnew System::Windows::Forms::Timer(this->components));
 			this->tPacketLog = (gcnew System::Windows::Forms::Timer(this->components));
-			this->cbNoBreath = (gcnew System::Windows::Forms::CheckBox());
-			this->cbMobAutoAggro = (gcnew System::Windows::Forms::CheckBox());
 			this->MenuStrip->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
 			this->pnlFull->SuspendLayout();
@@ -681,7 +683,6 @@ public:
 			this->MenuStrip->BackColor = System::Drawing::Color::Transparent;
 			this->MenuStrip->Dock = System::Windows::Forms::DockStyle::None;
 			this->MenuStrip->ForeColor = System::Drawing::Color::White;
-			this->MenuStrip->GripMargin = System::Windows::Forms::Padding(2, 2, 0, 2);
 			this->MenuStrip->ImageScalingSize = System::Drawing::Size(32, 32);
 			this->MenuStrip->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
 				this->fileToolStripMenuItem,
@@ -1960,6 +1961,7 @@ public:
 			this->panel2->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)));
 			this->panel2->BorderStyle = System::Windows::Forms::BorderStyle::FixedSingle;
+			this->panel2->Controls->Add(this->cbFullScreenPetLooting);
 			this->panel2->Controls->Add(this->cbMobAutoAggro);
 			this->panel2->Controls->Add(this->cbNoBreath);
 			this->panel2->Controls->Add(this->MPPotDelay);
@@ -1985,6 +1987,51 @@ public:
 			this->panel2->Name = L"panel2";
 			this->panel2->Size = System::Drawing::Size(566, 192);
 			this->panel2->TabIndex = 7;
+			// 
+			// cbFullScreenPetLooting
+			// 
+			this->cbFullScreenPetLooting->AutoSize = true;
+			this->cbFullScreenPetLooting->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
+			this->cbFullScreenPetLooting->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->cbFullScreenPetLooting->ForeColor = System::Drawing::Color::White;
+			this->cbFullScreenPetLooting->Location = System::Drawing::Point(252, 110);
+			this->cbFullScreenPetLooting->Margin = System::Windows::Forms::Padding(4);
+			this->cbFullScreenPetLooting->Name = L"cbFullScreenPetLooting";
+			this->cbFullScreenPetLooting->Size = System::Drawing::Size(99, 25);
+			this->cbFullScreenPetLooting->TabIndex = 25;
+			this->cbFullScreenPetLooting->Text = L"È«ÆÁ³èÎü";
+			this->cbFullScreenPetLooting->UseVisualStyleBackColor = false;
+			this->cbFullScreenPetLooting->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbFullScreenPetLooting_CheckedChanged);
+			// 
+			// cbMobAutoAggro
+			// 
+			this->cbMobAutoAggro->AutoSize = true;
+			this->cbMobAutoAggro->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
+			this->cbMobAutoAggro->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->cbMobAutoAggro->ForeColor = System::Drawing::Color::White;
+			this->cbMobAutoAggro->Location = System::Drawing::Point(134, 110);
+			this->cbMobAutoAggro->Margin = System::Windows::Forms::Padding(4);
+			this->cbMobAutoAggro->Name = L"cbMobAutoAggro";
+			this->cbMobAutoAggro->Size = System::Drawing::Size(99, 25);
+			this->cbMobAutoAggro->TabIndex = 24;
+			this->cbMobAutoAggro->Text = L"¹ÖÎï¸úËæ";
+			this->cbMobAutoAggro->UseVisualStyleBackColor = false;
+			this->cbMobAutoAggro->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbMobAutoAggro_CheckedChanged);
+			// 
+			// cbNoBreath
+			// 
+			this->cbNoBreath->AutoSize = true;
+			this->cbNoBreath->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
+			this->cbNoBreath->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
+			this->cbNoBreath->ForeColor = System::Drawing::Color::White;
+			this->cbNoBreath->Location = System::Drawing::Point(8, 110);
+			this->cbNoBreath->Margin = System::Windows::Forms::Padding(4);
+			this->cbNoBreath->Name = L"cbNoBreath";
+			this->cbNoBreath->Size = System::Drawing::Size(99, 25);
+			this->cbNoBreath->TabIndex = 15;
+			this->cbNoBreath->Text = L"È¡ÏûºôÎü";
+			this->cbNoBreath->UseVisualStyleBackColor = false;
+			this->cbNoBreath->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbNoBreath_CheckedChanged);
 			// 
 			// MPPotDelay
 			// 
@@ -2291,35 +2338,6 @@ public:
 			this->tPacketLog->Interval = 3000;
 			this->tPacketLog->Tick += gcnew System::EventHandler(this, &MainForm::tPacketLog_Tick);
 			// 
-			// cbNoBreath
-			// 
-			this->cbNoBreath->AutoSize = true;
-			this->cbNoBreath->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
-			this->cbNoBreath->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->cbNoBreath->ForeColor = System::Drawing::Color::White;
-			this->cbNoBreath->Location = System::Drawing::Point(8, 110);
-			this->cbNoBreath->Margin = System::Windows::Forms::Padding(4);
-			this->cbNoBreath->Name = L"cbNoBreath";
-			this->cbNoBreath->Size = System::Drawing::Size(99, 25);
-			this->cbNoBreath->TabIndex = 15;
-			this->cbNoBreath->Text = L"È¡ÏûºôÎü";
-			this->cbNoBreath->UseVisualStyleBackColor = false;
-			this->cbNoBreath->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbNoBreath_CheckedChanged);
-			// 
-			// cbMobAutoAggro
-			// 
-			this->cbMobAutoAggro->AutoSize = true;
-			this->cbMobAutoAggro->FlatAppearance->BorderColor = System::Drawing::Color::Maroon;
-			this->cbMobAutoAggro->FlatStyle = System::Windows::Forms::FlatStyle::Flat;
-			this->cbMobAutoAggro->ForeColor = System::Drawing::Color::White;
-			this->cbMobAutoAggro->Location = System::Drawing::Point(134, 110);
-			this->cbMobAutoAggro->Margin = System::Windows::Forms::Padding(4);
-			this->cbMobAutoAggro->Name = L"cbMobAutoAggro";
-			this->cbMobAutoAggro->Size = System::Drawing::Size(99, 25);
-			this->cbMobAutoAggro->TabIndex = 24;
-			this->cbMobAutoAggro->Text = L"¹ÖÎï¸úËæ";
-			this->cbMobAutoAggro->UseVisualStyleBackColor = false;
-			this->cbMobAutoAggro->CheckedChanged += gcnew System::EventHandler(this, &MainForm::cbMobAutoAggro_CheckedChanged);// 
 			// MainForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(9, 18);
@@ -2414,6 +2432,7 @@ public:
 
 	private: System::Void cbMobAutoAggro_CheckedChanged(System::Object^ sender, System::EventArgs^ e);
 	private: System::Void cbNoBreath_CheckedChanged(System::Object^ sender, System::EventArgs^ e);
+	private: System::Void cbFullScreenPetLooting_CheckedChanged(System::Object^ sender, System::EventArgs^ e);
 	private: System::Void bSendMount_Click(System::Object^  sender, System::EventArgs^  e);
 	private: System::Void bSendSuicide_Click(System::Object^  sender, System::EventArgs^  e);
 	private: System::Void bSendDrop10_Click(System::Object^  sender, System::EventArgs^  e);
