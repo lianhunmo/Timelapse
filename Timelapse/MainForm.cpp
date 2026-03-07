@@ -9,6 +9,7 @@
 #include "Settings.h"
 #include "Log.h"
 #include "Hooks.h"
+#include <windows.h>
 
 [assembly:System::Diagnostics::DebuggableAttribute(true, true)]; //For debugging purposes
 
@@ -76,6 +77,13 @@ void MainForm::MainForm_Load(Object^  sender, EventArgs^  e) {
 	GetWindowRect(GetMSWindowHandle(), &msRect);
 	this->Left = msRect.right;
 	this->Top = msRect.top;
+	// 注册 Alt+F1 热键
+	//HWND hWnd = (HWND)this->Handle.ToPointer();
+	//if (!RegisterHotKey(hWnd, HOTKEY_ID, MOD_ALT, 'E'))
+	//{
+	//	MessageBox::Show("无法注册 Alt+F1 热键，请检查是否有其他程序占用。",
+	//		"热键注册失败", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+	//}
 }
 
 void MainForm::MainForm_Shown(Object^  sender, EventArgs^  e) {
@@ -120,6 +128,9 @@ void MainForm::MainForm_FormClosing(Object^  sender, Windows::Forms::FormClosing
 
 	Sleep(200);
 	Log::WriteLine("Deinitialized Timelapse trainer!");
+	// 注销热键
+	//HWND hWnd = (HWND)this->Handle.ToPointer();
+	//UnregisterHotKey(hWnd, HOTKEY_ID);
 }
 
 void MainForm::btnClose_Click(Object^  sender, EventArgs^  e) {
@@ -1158,5 +1169,24 @@ auto StringPool__GetString = (pfnStringPool__GetString)0x0079E993;	//0x00406455;
 
 typedef char**(__stdcall *pfnCItemInfo__GetMapString)(PVOID, PVOID, char*, UINT, const char*);
 auto CItemInfo__GetMapString = (pfnCItemInfo__GetMapString)0x005CF792;*/
+
+void MainForm::WndProc(Message% m)
+{
+
+	if (m.Msg == 0x0312)
+	{
+		if (m.WParam.ToInt32() == HOTKEY_ID)
+		{
+			// 切换窗口可见性
+			this->Visible = !this->Visible;
+			if (this->Visible)
+			{
+				this->Activate();   // 让窗口获得焦点
+			}
+			return;   // 已处理，不再调用基类
+		}
+	}
+	__super::WndProc(m);
+}
 
 #pragma endregion

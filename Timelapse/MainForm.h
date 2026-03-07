@@ -2347,7 +2347,7 @@ public:
 			this->ClientSize = System::Drawing::Size(840, 692);
 			this->ControlBox = false;
 			this->Controls->Add(this->pnlFull);
-			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
+			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::Sizable;
 			this->Icon = (cli::safe_cast<System::Drawing::Icon^>(resources->GetObject(L"$this.Icon")));
 			this->Margin = System::Windows::Forms::Padding(4);
 			this->MaximizeBox = false;
@@ -2469,5 +2469,12 @@ private: System::Void tbAttackMob_TextChanged(System::Object^ sender, System::Ev
 public:
 	void PauseAttackTimer();
 	void ResumeAttackTimer();
+
+private:
+	static const int HOTKEY_ID = 1;   // 热键唯一标识符
+
+protected:
+	virtual void WndProc(Message% m) override;   // 处理窗口消息
 };
+
 };
